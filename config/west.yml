@@ -16,6 +16,7 @@ manifest:
       revision: main
     - name: zmk-dongle-display
       remote: englmaxi
-      revision: main
+      # Pinned because src/dongle_modifier_order.c reorders this module's modifier icons.
+      revision: 2bb333f87136d33e94a49d86236ed9ec254a8060
   self:
     path: config

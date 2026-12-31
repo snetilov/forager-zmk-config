@@ -150,8 +150,8 @@ text.trans {
   fill: #596777;
 }
 </style>
-<g transform="translate(16, 0)" class="layer-Numbers + Symbols">
-<text x="0" y="18" class="label" id="Numbers--Symbols">Numbers + Symbols</text>
+<g transform="translate(16, 0)" class="layer-Numbers">
+<text x="0" y="18" class="label" id="Numbers">Numbers</text>
 <g transform="translate(0, 36)">
 <g transform="translate(32, 71)" class="key keypos-0">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>

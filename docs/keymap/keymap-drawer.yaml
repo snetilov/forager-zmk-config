@@ -35,10 +35,7 @@ draw_config:
 parse_config:
   trans_legend: {t: '▽', type: trans}
   layer_legend_map:
-    Arrows + Braces: Arrows
-    Numbers + Symbols: Numbers
-    Functions + BT: Functions
-    Media + Mouse: Media
+    Fn + BT: Functions
   raw_binding_map:
     '&as LS(SLASH) SLASH': {t: '/', h: '?'}
     '&bt BT_SEL 0': BT 1

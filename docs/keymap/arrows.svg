@@ -150,8 +150,8 @@ text.trans {
   fill: #596777;
 }
 </style>
-<g transform="translate(16, 0)" class="layer-Arrows + Braces">
-<text x="0" y="18" class="label" id="Arrows--Braces">Arrows + Braces</text>
+<g transform="translate(16, 0)" class="layer-Arrows">
+<text x="0" y="18" class="label" id="Arrows">Arrows</text>
 <g transform="translate(0, 36)">
 <g transform="translate(32, 71)" class="key keypos-0">
 <rect rx="6" ry="6" x="-30" y="-30" width="60" height="60" class="key"/>

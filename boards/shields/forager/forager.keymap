@@ -187,7 +187,7 @@
         compatible = "zmk,keymap";
 
         base {
-            display-name = "Base (QWERTY)";
+            display-name = "QWERTY";
             bindings = <
   &kp Q         &kp W            &kp E            &kp R              &kp T                                    &kp Y                                 &kp U               &kp I            &kp O            &kp P
   &hml LCTRL A  &hml LEFT_ALT S  &hml LEFT_GUI D  &hml LEFT_SHIFT F  &kp G                                    &kp H                                 &hmr RIGHT_SHIFT J  &hmr LEFT_GUI K  &hmr LEFT_ALT L  &hmr RIGHT_CONTROL SEMICOLON
@@ -197,7 +197,7 @@
         };
 
         arrows_and_braces {
-            display-name = "Arrows + Braces";
+            display-name = "Arrows";
             bindings = <
   &kp BACKSLASH           &kp HASH    &kp DOUBLE_QUOTES  &trans     &trans    &kp LEFT_BRACKET  &kp LEFT_PARENTHESIS  &kp LEFT_BRACE  &kp RIGHT_BRACKET  &kp BACKSLASH
   &hml LCTRL EXCLAMATION  &kp LALT    &kp LGUI           &kp LSHFT  &trans    &kp LEFT          &kp DOWN              &kp UP          &kp RIGHT          &kp LESS_THAN
@@ -207,7 +207,7 @@
         };
 
         numbers_and_symbols {
-            display-name = "Numbers + Symbols";
+            display-name = "Numbers";
             bindings = <
   &kp PLUS                    &kp MINUS               &kp EQUAL                   &kp UNDERSCORE            &kp STAR           &trans  &trans                         &trans                            &kp PERCENT              &trans
   &hml LEFT_CONTROL NUMBER_1  &hml LEFT_ALT NUMBER_2  &hml LEFT_COMMAND NUMBER_3  &hml LEFT_SHIFT NUMBER_4  &kp NUMBER_5       &trans  &hmr RIGHT_SHIFT LEFT_BRACKET  &hmr RIGHT_COMMAND RIGHT_BRACKET  &hmr LEFT_ALT AMPERSAND  &kp RIGHT_CONTROL
@@ -217,7 +217,7 @@
         };
 
         functions_and_bt {
-            display-name = "Functions + BT";
+            display-name = "Fn + BT";
             bindings = <
   &kp F11  &kp F12  &trans  &trans  &trans     &sys_reset   &trans        &trans        &trans        &bt BT_CLR
   &kp F1   &kp F2   &kp F3  &kp F4  &kp F5     &bootloader  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &trans
@@ -227,7 +227,7 @@
         };
 
         media_and_mouse {
-            display-name = "Media + Mouse";
+            display-name = "Media";
             bindings = <
   &trans  &trans  &trans  &trans  &trans    &msc SCRL_UP    &kp C_VOLUME_UP  &kp K_MUTE        &kp C_VOL_DN     &kp C_BRIGHTNESS_INC
   &trans  &trans  &trans  &trans  &trans    &mmv MOVE_LEFT  &mmv MOVE_DOWN   &mmv MOVE_UP      &mmv MOVE_RIGHT  &kp C_BRIGHTNESS_AUTO

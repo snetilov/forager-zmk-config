@@ -22,11 +22,11 @@ draw_layer() {
     --keys-only --select-layers "$name"
 }
 
-draw_layer base 'Base (QWERTY)'
-draw_layer arrows 'Arrows + Braces'
-draw_layer numbers 'Numbers + Symbols'
-draw_layer functions 'Functions + BT'
-draw_layer media 'Media + Mouse'
+draw_layer base QWERTY
+draw_layer arrows Arrows
+draw_layer numbers Numbers
+draw_layer functions 'Fn + BT'
+draw_layer media Media
 draw_layer system System
 
 keymap -c "$config" draw \

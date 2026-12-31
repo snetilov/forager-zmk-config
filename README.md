@@ -78,7 +78,7 @@ If the pointer does not respond over Bluetooth after updating, remove Forager fr
 | Type numbers or symbols | Hold **Space**, then use Numbers + Symbols. |
 | Switch Bluetooth profiles | Hold **M + , + .** on Base, then press **J**, **K**, or **L** on the right home row for profile **1**, **2**, or **3**. |
 
-Both builds show eight layers. The first six use the QWERTY-based PandaKB Forager layout from the linked diagram. Layers 6 and 7 are writable, blank layers.
+Both builds show eight layers. The first six use the QWERTY-based PandaKB Forager layout from the linked diagram. Layers 6 and 7 are writable, blank layers. Studio, the diagrams, and the dongle screen use the short layer names QWERTY, Arrows, Numbers, Fn + BT, Media, System, Layer 6, and Layer 7.
 
 [0 · Base](#layer-0) · [1 · Arrows + Braces](#layer-1) · [2 · Numbers + Symbols](#layer-2) · [3 · Functions + BT](#layer-3) · [4 · Media + Mouse](#layer-4) · [5 · System](#layer-5) · [6 · Layer 6](#layer-6) · [7 · Layer 7](#layer-7) · [Combos](#combos) · [Macros](#macros)
 
@@ -198,6 +198,6 @@ These firmware macros run when the matching combos fire. DYA Studio edits ordina
 
 The default keymap follows PandaKB’s earlier Forager layout. [Earlier Forager layout diagram](https://github.com/PandaKBLab/zmk-for-forager/blob/37d9fade59f98c8341ed2b3def4bc825a9b61905/keymap-drawer/forager.svg)
 
-The keymap and physical layout are in [`boards/shields/forager`](boards/shields/forager). The `forager_dongle` shield in the same folder defines the PandaKB dongle. In dongle mode, the left half is built with `-DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n`. The build matrix is in [`build.yaml`](build.yaml). Push changes to trigger GitHub Actions or start a build manually using **Run workflow**. The firmware uses the RGB LED status widget by [caksoylar](https://github.com/caksoylar/zmk-rgbled-widget). The dongle screen uses the [dongle display](https://github.com/englmaxi/zmk-dongle-display) by englmaxi.
+The keymap and physical layout are in [`boards/shields/forager`](boards/shields/forager). The `forager_dongle` shield in the same folder defines the PandaKB dongle. In dongle mode, the left half is built with `-DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n`. The build matrix is in [`build.yaml`](build.yaml). Push changes to trigger GitHub Actions or start a build manually using **Run workflow**. The firmware uses the RGB LED status widget by [caksoylar](https://github.com/caksoylar/zmk-rgbled-widget). The dongle screen uses the [dongle display](https://github.com/englmaxi/zmk-dongle-display) by englmaxi. It shows the macOS modifier icons in the order ⇧ ⌘ ⌥ ⌃. [`src/dongle_modifier_order.c`](src/dongle_modifier_order.c) sets this order at startup by changing the module’s icon list. For this reason, `config/west.yml` pins the module to a tested commit.
 
 On the Super branch, the `super_nrf52840_s140_v6` shield selects the application region from `0x26000` up to, but excluding, `0xAD000` for all builds of the halves and their settings reset. The dongle builds use the `nice_nano//zmk` board, which starts the application at the same address. GitHub Actions checks that every UF2 file stays within this region. To use the Super module from a separate ZMK config, set the west revision to `super-nrf52840` and reuse its board, shields, and Studio snippet from the build matrix.
