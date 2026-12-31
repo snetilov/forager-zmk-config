@@ -1,17 +1,23 @@
-if SHIELD_FORAGER_LEFT
-
-config ZMK_KEYBOARD_NAME
-    default "Forager"
+# The dongle is the central in dongle mode. Otherwise, the left half is.
+# Build the left half with -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n for dongle mode.
+if SHIELD_FORAGER_LEFT || SHIELD_FORAGER_DONGLE
 
 config ZMK_SPLIT_ROLE_CENTRAL
     default y
 
+if ZMK_SPLIT_ROLE_CENTRAL
+
+config ZMK_KEYBOARD_NAME
+    default "Forager"
+
 config ZMK_POINTING
     default y
 
+endif # ZMK_SPLIT_ROLE_CENTRAL
+
 endif
 
-if SHIELD_FORAGER_LEFT || SHIELD_FORAGER_RIGHT
+if SHIELD_FORAGER_LEFT || SHIELD_FORAGER_RIGHT || SHIELD_FORAGER_DONGLE
 
 config ZMK_SPLIT
     default y
@@ -20,3 +26,17 @@ config ZMK_PM_SOFT_OFF
     default y
 
 endif
+
+if SHIELD_FORAGER_DONGLE
+
+config ZMK_SPLIT_BLE_CENTRAL_PERIPHERALS
+    default 2
+
+# Both halves plus five Bluetooth host profiles.
+config BT_MAX_CONN
+    default 7
+
+config BT_MAX_PAIRED
+    default 7
+
+endif # SHIELD_FORAGER_DONGLE

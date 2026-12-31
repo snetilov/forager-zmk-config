@@ -16,7 +16,7 @@ draw_layer() {
   local name=$2
 
   keymap -c "$config" draw \
-    --dts-layout "$shield_dir/forager.dtsi" \
+    --dts-layout "$shield_dir/forager-layouts.dtsi" \
     --output "$temp_dir/$filename.svg" \
     "$temp_dir/forager.yaml" \
     --keys-only --select-layers "$name"
@@ -30,7 +30,7 @@ draw_layer media 'Media + Mouse'
 draw_layer system System
 
 keymap -c "$config" draw \
-  --dts-layout "$shield_dir/forager.dtsi" \
+  --dts-layout "$shield_dir/forager-layouts.dtsi" \
   --output "$temp_dir/combos.svg" \
   "$temp_dir/forager.yaml" \
   --combos-only

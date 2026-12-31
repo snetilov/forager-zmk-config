@@ -7,7 +7,7 @@ on:
     paths:
       - .github/workflows/draw-keymaps.yml
       - boards/shields/forager/forager.keymap
-      - boards/shields/forager/forager.dtsi
+      - boards/shields/forager/forager-layouts.dtsi
       - docs/keymap/keymap-drawer.yaml
       - scripts/draw-keymap.sh
 

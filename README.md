@@ -2,7 +2,7 @@
 
 **English** · [简体中文](docs/languages/README.zh-CN.md) · [日本語](docs/languages/README.ja.md) · [Deutsch](docs/languages/README.de.md) · [Français](docs/languages/README.fr.md) · [Español](docs/languages/README.es.md) · [Português (Brasil)](docs/languages/README.pt-BR.md) · [한국어](docs/languages/README.ko.md) · [Italiano](docs/languages/README.it.md) · [Русский](docs/languages/README.ru.md) · [Polski](docs/languages/README.pl.md)
 
-ZMK firmware for the [Forager 34-key split keyboard](https://github.com/carrefinho/forager). The left half connects to the computer. The right half communicates wirelessly with the left.
+ZMK firmware for the [Forager 34-key split keyboard](https://github.com/carrefinho/forager). The left half connects to the computer. The right half communicates wirelessly with the left. You can also use an optional [PandaKB dongle](#use-the-pandakb-dongle) as the receiver for both halves.
 
 [Default keymap and quick start](#default-keymap)
 
@@ -30,9 +30,34 @@ Use the separate `settings-reset-*.uf2` image only for recovery. It clears saved
 
 For split pairing recovery, clear both halves before reflashing the regular firmware. Follow the official ZMK reset procedure. [ZMK](https://zmk.dev/docs/troubleshooting/connection-issues).
 
+## Use the PandaKB dongle
+
+The [PandaKB ZMK dongle](https://pandakb.com/shop/keyboard-kit/pandakb-zmk-split-keyboard-dongle/) can replace the left half as the receiver. Connect the dongle to the computer via USB or pair it over Bluetooth. Both halves connect wirelessly to the dongle, which saves battery on the left half. The dongle’s 1.3″ OLED shows the connection, modifiers, active layer, and battery levels of the dongle and both halves.
+
+The dongle builds are for the Super nRF52840 halves. Each GitHub Actions build includes these files:
+
+| Device | Firmware | Settings reset |
+| --- | --- | --- |
+| Dongle | `forager-dongle-pandakb.uf2` | `settings-reset-pandakb-dongle.uf2` |
+| Left half | `forager-left-peripheral-super-nrf52840.uf2` | `settings-reset-super-nrf52840.uf2` |
+| Right half | `forager-right-super-nrf52840.uf2`, the same as without the dongle | `settings-reset-super-nrf52840.uf2` |
+
+1. Download and extract the `firmware` artifact as described in [Flash both halves](#flash-both-halves).
+2. Open the boot drive of each device. On the halves, quickly press RESET twice. On the dongle, connect it via USB and quickly press the RESET button on its board twice.
+3. Copy the device’s settings-reset image from the table onto its boot drive. This clears the old pairings. Repeat with all three devices.
+4. Open each boot drive again and copy the device’s firmware from the table.
+5. Connect the dongle to the computer. Press RESET once on the left half, then once on the right half. Both halves pair with the dongle automatically.
+6. If the computer was paired with Forager before, remove Forager from its Bluetooth device list. To use Bluetooth instead of USB, pair the computer with the dongle. It appears as Forager.
+
+The keyboard works only while the dongle is on. Soft Off also turns off the dongle. To turn it back on, reconnect its USB cable or press its RESET button.
+
+To edit the keymap, connect the dongle via USB and select the dongle’s USB serial port in Studio. The dongle stores its own keymap. Changes saved to the left half do not carry over.
+
+To stop using the dongle, flash the settings-reset image onto both halves. Then flash `forager-left-super-nrf52840.uf2` onto the left half and `forager-right-super-nrf52840.uf2` onto the right half.
+
 ## Edit the keymap
 
-Connect the left half using a USB data cable. Open [ZMK Studio](https://zmk.studio/) or [DYA Studio](https://studio.dya.cormoran.works/) in a compatible browser, select the keyboard’s USB serial port, and save your changes. Both editors use ZMK Studio’s keymap protocol over USB. You can edit immediately without an unlock gesture. Use Chrome or Edge for USB access in your browser.
+Connect the left half using a USB data cable. If you use the PandaKB dongle, connect the dongle instead. Open [ZMK Studio](https://zmk.studio/) or [DYA Studio](https://studio.dya.cormoran.works/) in a compatible browser, select the keyboard’s USB serial port, and save your changes. Both editors use ZMK Studio’s keymap protocol over USB. You can edit immediately without an unlock gesture. Use Chrome or Edge for USB access in your browser.
 
 If Studio still shows four layers after flashing, select **Add Layer** until all eight are visible, then save. This keeps your current key assignments.
 
@@ -173,6 +198,6 @@ These firmware macros run when the matching combos fire. DYA Studio edits ordina
 
 The default keymap follows PandaKB’s earlier Forager layout. [Earlier Forager layout diagram](https://github.com/PandaKBLab/zmk-for-forager/blob/37d9fade59f98c8341ed2b3def4bc825a9b61905/keymap-drawer/forager.svg)
 
-The keymap and physical layout are in [`boards/shields/forager`](boards/shields/forager). The build matrix is in [`build.yaml`](build.yaml). Push changes to trigger GitHub Actions or start a build manually using **Run workflow**. The firmware uses the RGB LED status widget by [caksoylar](https://github.com/caksoylar/zmk-rgbled-widget).
+The keymap and physical layout are in [`boards/shields/forager`](boards/shields/forager). The `forager_dongle` shield in the same folder defines the PandaKB dongle. In dongle mode, the left half is built with `-DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n`. The build matrix is in [`build.yaml`](build.yaml). Push changes to trigger GitHub Actions or start a build manually using **Run workflow**. The firmware uses the RGB LED status widget by [caksoylar](https://github.com/caksoylar/zmk-rgbled-widget). The dongle screen uses the [dongle display](https://github.com/englmaxi/zmk-dongle-display) by englmaxi.
 
-On the Super branch, the `super_nrf52840_s140_v6` shield selects the application region from `0x26000` up to, but excluding, `0xAD000` for all three builds. To use the Super module from a separate ZMK config, set the west revision to `super-nrf52840` and reuse its board, shields, and Studio snippet from the build matrix.
+On the Super branch, the `super_nrf52840_s140_v6` shield selects the application region from `0x26000` up to, but excluding, `0xAD000` for all builds of the halves and their settings reset. The dongle builds use the `nice_nano//zmk` board, which starts the application at the same address. GitHub Actions checks that every UF2 file stays within this region. To use the Super module from a separate ZMK config, set the west revision to `super-nrf52840` and reuse its board, shields, and Studio snippet from the build matrix.

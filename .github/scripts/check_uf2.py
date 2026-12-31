@@ -1,11 +1,24 @@
-"""Check the UF2 files against the nice!nano 0.6.0 / S140 6.1.1 boot layout."""
+"""Check the UF2 files against the nice!nano 0.6.0 / S140 6.1.1 boot layout.
+
+The Super nRF52840 halves and the nice!nano-compatible PandaKB dongle use this layout.
+"""
 import struct
 import sys
 from pathlib import Path
 
 START = 0x26000
 END = 0xAD000
-EXPECTED = {f"{part}-super-nrf52840.uf2" for part in ("forager-left", "forager-right", "settings-reset")}
+EXPECTED = {
+    f"{name}.uf2"
+    for name in (
+        "forager-left-super-nrf52840",
+        "forager-right-super-nrf52840",
+        "settings-reset-super-nrf52840",
+        "forager-left-peripheral-super-nrf52840",
+        "forager-dongle-pandakb",
+        "settings-reset-pandakb-dongle",
+    )
+}
 
 
 def check(path):

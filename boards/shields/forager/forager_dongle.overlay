@@ -1,0 +1,40 @@
+/*
+ * PandaKB ZMK dongle: nRF52840 with a 1.3" SH1106 OLED on SDA P0.17 and SCL P0.20.
+ * The dongle has no keys. It is the central for both Forager halves.
+ */
+#include "forager-layouts.dtsi"
+
+/ {
+    chosen {
+        zmk,kscan = &mock_kscan;
+        zmk,physical-layout = &default_layout;
+        zephyr,display = &oled;
+    };
+
+    mock_kscan: kscan_mock {
+        compatible = "zmk,kscan-mock";
+        columns = <0>;
+        rows = <0>;
+        events = <0>;
+    };
+};
+
+/* On nice_nano, pro_micro_i2c is i2c0 with SDA on P0.17 and SCL on P0.20. */
+&pro_micro_i2c {
+    status = "okay";
+
+    oled: sh1106@3c {
+        compatible = "sinowealth,sh1106";
+        reg = <0x3c>;
+        width = <128>;
+        height = <64>;
+        segment-offset = <2>;
+        page-offset = <0>;
+        display-offset = <0>;
+        multiplex-ratio = <63>;
+        segment-remap;
+        com-invdir;
+        inversion-on;
+        prechargep = <0x22>;
+    };
+};

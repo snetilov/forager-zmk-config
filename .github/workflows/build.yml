@@ -13,7 +13,7 @@ jobs:
     uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@main
 
   verify:
-    name: Check Super nRF52840 UF2 files
+    name: Check Super nRF52840 and dongle UF2 files
     needs: build
     runs-on: ubuntu-latest
     steps:

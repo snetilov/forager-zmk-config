@@ -9,3 +9,16 @@ include:
   - board: xiao_ble//zmk
     shield: settings_reset super_nrf52840_s140_v6
     artifact-name: settings-reset-super-nrf52840
+
+  # PandaKB dongle mode. The right half uses forager-right-super-nrf52840 in both modes.
+  - board: nice_nano//zmk
+    shield: forager_dongle dongle_display
+    snippet: studio-rpc-usb-uart
+    artifact-name: forager-dongle-pandakb
+  - board: xiao_ble//zmk
+    shield: forager_left rgbled_adapter super_nrf52840_s140_v6
+    cmake-args: -DCONFIG_ZMK_SPLIT_ROLE_CENTRAL=n
+    artifact-name: forager-left-peripheral-super-nrf52840
+  - board: nice_nano//zmk
+    shield: settings_reset
+    artifact-name: settings-reset-pandakb-dongle
